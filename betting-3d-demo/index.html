@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetVerse 3D - Premium Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: white;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #0a0a0a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffffff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #cccccc;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .features {
+            padding: 100px 50px;
+            background: rgba(10, 10, 10, 0.9);
+            position: relative;
+            z-index: 10;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff88;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #00ff88;
+        }
+
+        .feature-card p {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        .live-demo {
+            padding: 100px 50px;
+            background: rgba(10, 10, 10, 0.95);
+            position: relative;
+            z-index: 10;
+        }
+
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .demo-header h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #00ff88;
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .match-card {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .team {
+            text-align: center;
+            flex: 1;
+        }
+
+        .team-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .vs {
+            color: #00ff88;
+            font-weight: bold;
+            padding: 0 15px;
+        }
+
+        .odds-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .odd-btn {
+            flex: 1;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .odd-btn:hover {
+            background: #00ff88;
+            color: #0a0a0a;
+        }
+
+        .odd-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .odd-value {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .disclaimer {
+            color: #666;
+            font-size: 14px;
+            margin-top: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 0 20px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .features, .live-demo {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <nav class="navbar">
+        <div class="logo">BetVerse 3D</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#demo">Live Demo</a>
+            <a href="#about">About</a>
+        </div>
+        <button class="btn-primary">Get Started</button>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Next Generation<br>Betting Experience</h1>
+            <p>Immerse yourself in the future of sports betting with stunning 3D visuals, real-time odds, and an unparalleled user interface.</p>
+            <button class="btn-primary">Explore Demo</button>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Premium Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>3D Interactive Interface</h3>
+                <p>Experience betting like never before with our immersive 3D environment and smooth animations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-Time Odds</h3>
+                <p>Get instant updates on odds changes with our lightning-fast data processing system.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Platform</h3>
+                <p>Bank-level encryption and security protocols to ensure your data is always protected.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Multi-Device Support</h3>
+                <p>Seamless experience across desktop, tablet, and mobile devices with responsive design.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Live Events</h3>
+                <p>Bet on live events with real-time statistics and dynamic odds adjustments.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Premium Analytics</h3>
+                <p>Advanced statistical tools and insights to help you make informed decisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="live-demo" id="demo">
+        <div class="demo-container">
+            <div class="demo-header">
+                <h2>Live Match Demo</h2>
+                <p>Interactive demo with play money only - No real betting</p>
+            </div>
+            <div class="match-grid">
+                <div class="match-card">
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-name">Manchester City</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="team">
+                            <div class="team-name">Liverpool</div>
+                        </div>
+                    </div>
+                    <div class="odds-container">
+                        <div class="odd-btn">
+                            <div class="odd-label">Home</div>
+                            <div class="odd-value">2.10</div>
+                        </div>
+                        <div class="odd-btn">
+                            <div class="odd-label">Draw</div>
+                            <div class="odd-value">3.40</div>
+                        </div>
+                        <div class="odd-btn">
+                            <div class="odd-label">Away</div>
+                            <div class="odd-value">3.20</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="match-card">
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-name">Real Madrid</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="team">
+                            <div class="team-name">Barcelona</div>
+                        </div>
+                    </div>
+                    <div class="odds-container">
+                        <div class="odd-btn">
+                            <div class="odd-label">Home</div>
+                            <div class="odd-value">2.45</div>
+                        </div>
+                        <div class="odd-btn">
+                            <div class="odd-label">Draw</div>
+                            <div class="odd-value">3.10</div>
+                        </div>
+                        <div class="odd-btn">
+                            <div class="odd-label">Away</div>
+                            <div class="odd-value">2.90</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="match-card">
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-name">Lakers</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="team">
+                            <div class="team-name">Warriors</div>
+                        </div>
+                    </div>
+                    <div class="odds-container">
+                        <div class="odd-btn">
+                            <div class="odd-label">Home</div>
+                            <div class="odd-value">1.85</div>
+                        </div>
+                        <div class="odd-btn">
+                            <div class="odd-label">Away</div>
+                            <div class="odd-value">1.95</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">BetVerse 3D</div>
+        <p class="disclaimer">
+            ⚠️ DEMO ONLY - This is a portfolio demonstration project using play money. 
+            No real betting or gambling functionality is included. 
+            Gambling involves risk. Please gamble responsibly if engaging in real betting activities.
+            Must be 18+ to participate in any real betting activities where legally permitted.
+        </p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // 3D Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Create floating geometric shapes
+        const geometries = [
+            new THREE.IcosahedronGeometry(1, 0),
+            new THREE.OctahedronGeometry(1, 0),
+            new THREE.TetrahedronGeometry(1, 0),
+            new THREE.DodecahedronGeometry(0.8, 0)
+        ];
+
+        const materials = [
+            new THREE.MeshPhongMaterial({ 
+                color: 0x00ff88, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.7
+            }),
+            new THREE.MeshPhongMaterial({ 
+                color: 0x00ccff, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.7
+            }),
+            new THREE.MeshPhongMaterial({ 
+                color: 0xff0088, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.7
+            })
+        ];
+
+        const shapes = [];
+        
+        for (let i = 0; i < 15; i++) {
+            const geometry = geometries[Math.floor(Math.random() * geometries.length)];
+            const material = materials[Math.floor(Math.random() * materials.length)];
+            const shape = new THREE.Mesh(geometry, material);
+            
+            shape.position.x = (Math.random() - 0.5) * 20;
+            shape.position.y = (Math.random() - 0.5) * 20;
+            shape.position.z = (Math.random() - 0.5) * 10 - 5;
+            
+            shape.rotation.x = Math.random() * Math.PI;
+            shape.rotation.y = Math.random() * Math.PI;
+            
+            const scale = Math.random() * 0.5 + 0.5;
+            shape.scale.set(scale, scale, scale);
+            
+            shape.userData = {
+                rotationSpeed: {
+                    x: (Math.random() - 0.5) * 0.02,
+                    y: (Math.random() - 0.5) * 0.02,
+                    z: (Math.random() - 0.5) * 0.02
+                },
+                floatSpeed: Math.random() * 0.01 + 0.005,
+                floatOffset: Math.random() * Math.PI * 2
+            };
+            
+            scene.add(shape);
+            shapes.push(shape);
+        }
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x404040, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight1 = new THREE.PointLight(0x00ff88, 1, 100);
+        pointLight1.position.set(10, 10, 10);
+        scene.add(pointLight1);
+
+        const pointLight2 = new THREE.PointLight(0x00ccff, 1, 100);
+        pointLight2.position.set(-10, -10, 10);
+        scene.add(pointLight2);
+
+        const pointLight3 = new THREE.PointLight(0xff0088, 0.5, 100);
+        pointLight3.position.set(0, 10, -10);
+        scene.add(pointLight3);
+
+        camera.position.z = 5;
+
+        // Mouse interaction
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = Date.now() * 0.001;
+
+            shapes.forEach((shape, index) => {
+                shape.rotation.x += shape.userData.rotationSpeed.x;
+                shape.rotation.y += shape.userData.rotationSpeed.y;
+                shape.rotation.z += shape.userData.rotationSpeed.z;
+                
+                shape.position.y += Math.sin(time + shape.userData.floatOffset) * shape.userData.floatSpeed;
+            });
+
+            // Camera movement based on mouse
+            camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+            camera.position.y += (mouseY * 2 - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Interactive odds buttons
+        document.querySelectorAll('.odd-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+                
+                // Visual feedback
+                const originalBg = this.style.background;
+                const originalColor = this.style.color;
+                this.style.background = '#00ff88';
+                this.style.color = '#0a0a0a';
+                
+                setTimeout(() => {
+                    this.style.background = '';
+                    this.style.color = '';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
